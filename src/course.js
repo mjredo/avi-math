@@ -32,6 +32,25 @@ const T3Q_TEST=[["1","a1_func","notpairs"],["2","a1_func","graph"],["3","a1_func
  ["14","a4_seq","isarith"],["15","a4_explicit","formula"],["16","a4_explicit","which"],["17","a4_recursive","torecursive"],["18","a4_word","nth"],
  ["19","a5_corr","strength"],["20","a5_fit","eq"],["21","a5_fit","when"],
  ["22","a6_resid","most"],["23","a6_rplot","pick"],["24","a6_r","value"],["25","a6_inter","which"]];
+
+// ---------- Topic 4 Quiz 1 (4-1, 4-2, 4-3), Wednesday Dec 9 2026 ----------
+const T4Q_FIRST=[["y4_graph","read"],["y4_graph","count"],["g41_check","check"],["g41_check","which"],["g41_types","graph"],["g41_types","eqs"],["g41_types","classify"],["g41_word","when"],["g41_word","cost"],["g41_word","meaning"],
+ ["y4_sub","solve"],["y4_sub","word"],["g42_isolate","first"],["g42_isolate","solve"],["g42_special","solve"],["g42_special","meaning"],["g42_word","age"],["g42_word","numbers"],["g42_word","rect"],
+ ["y4_elim","add"],["y4_elim","multiply"],["g43_mult","subtract"],["g43_mult","factor"],["g43_mult","both"],["g43_special","solve"],["g43_special","result"],["g43_word","price"],["g43_word","setup"],["g43_method","best"]];
+const T4Q_TEST=[["1","y4_graph","read"],["2","g41_check","which"],["3","g41_types","graph"],["4","g41_types","eqs"],["5","g41_word","when"],["6","g41_word","meaning"],["7","g41_types","classify"],
+ ["8","y4_sub","solve"],["9","g42_isolate","solve"],["10","g42_isolate","first"],["11","g42_special","solve"],["12","g42_word","numbers"],["13","y4_sub","word"],["14","g42_word","rect"],
+ ["15","y4_elim","add"],["16","g43_mult","subtract"],["17","g43_mult","factor"],["18","y4_elim","multiply"],["19","g43_mult","both"],["20","g43_special","solve"],["21","g43_special","result"],["22","g43_word","price"],["23","g43_word","setup"],["24","g43_method","best"],["25","g41_word","cost"]];
+// ---------- Topic 4 Test (4-1 to 4-5), early the week of Dec 14 ----------
+const T4T_FIRST=[["y4_graph","read"],["g41_check","which"],["g41_types","eqs"],["g41_types","classify"],["g41_word","when"],
+ ["y4_sub","solve"],["g42_isolate","solve"],["g42_special","solve"],["g42_word","age"],["y4_sub","word"],
+ ["y4_elim","add"],["g43_mult","both"],["g43_mult","factor"],["g43_special","result"],["g43_word","price"],["g43_method","best"],
+ ["y4_ineq2","point"],["y4_ineq2","graph"],["g44_fromgraph","write"],["g44_toY","solve"],["g44_toY","shade"],["g44_word","setup"],["g44_word","check"],
+ ["y4_sysineq","point"],["y4_sysineq","word"],["g45_fromgraph","which"],["g45_fromgraph","point"],["g45_word","setup"],["g45_word","check"]];
+const T4T_TEST=[["1","y4_graph","read"],["2","g41_types","graph"],["3","g41_check","check"],["4","g41_word","cost"],
+ ["5","y4_sub","solve"],["6","g42_isolate","first"],["7","g42_special","meaning"],["8","g42_word","numbers"],["9","y4_sub","word"],
+ ["10","y4_elim","multiply"],["11","g43_mult","subtract"],["12","g43_special","solve"],["13","g43_word","setup"],["14","g43_word","price"],["15","g43_method","best"],
+ ["16","y4_ineq2","graph"],["17","g44_fromgraph","write"],["18","g44_toY","solve"],["19","g44_toY","shade"],["20","g44_word","setup"],["21","y4_ineq2","point"],
+ ["22","y4_sysineq","point"],["23","g45_fromgraph","which"],["24","g45_fromgraph","point"],["25","g45_word","setup"],["26","y4_sysineq","word"],["27","g45_word","check"],["28","g44_word","check"]];
 function midFirstSpecs(id){const L=(AM(id)||{}).firstL;return L.map(([g,v],i)=>({id:`r0-${i+1}`,label:String(i+1),gen:g,o:{v},seed:`${id}-first-${i}-${Date.now()%100000}`}))}
 function midTestSpecs(id,no){const L=(AM(id)||{}).testL;return L.map(([lab,g,v])=>({id:`r${no}-${lab}`,label:lab,gen:g,o:{v},seed:`${id}-r${no}-t-${lab}`}))}
 
@@ -49,3 +68,5 @@ for(const T of COURSE){const L=T.lessons.map(l=>l[0]),k=QSPLIT[T.t]||Math.ceil(L
 // cumulative tests: Topics 1 through N
 for(const T of COURSE){if(T.t<2)continue;ASSESS.push({id:`CUM-1-${T.t}`,topic:null,kind:"cumulative",card:`Topics 1–${T.t}`,name:`Cumulative review: Topics 1–${T.t}`,lessons:COURSE.filter(x=>x.t<=T.t).flatMap(x=>x.lessons.map(l=>l[0])),n:30,min:45,retests:6})}
 ASSESS.push({id:"T3-QZ",topic:3,kind:"mid",card:"Quiz (week of Nov 16)",name:"Topic 3 Quiz",lessons:["3-1","3-2","3-4","3-5","3-6"],span:"3-1 to 3-6 (not 3-3)",teacher:"the Topic 3 quiz (3-1, 3-2, 3-4, 3-5, 3-6)",firstL:T3Q_FIRST,testL:T3Q_TEST,n:T3Q_TEST.length,first:T3Q_FIRST.length,min:40,need:2,strNeed:2,retests:0,timeRef:true,date:null});
+ASSESS.push({id:"T4-QZ",topic:4,kind:"mid",prep:true,what:"quiz",card:"Quiz 1 prep (Wed Dec 9)",name:"Topic 4 Quiz 1",lessons:["4-1","4-2","4-3"],span:"4-1 to 4-3",teacher:"the Topic 4 Quiz 1 (4-1 graphing, 4-2 substitution, 4-3 elimination)",firstL:T4Q_FIRST,testL:T4Q_TEST,n:T4Q_TEST.length,first:T4Q_FIRST.length,min:40,need:2,strNeed:2,retests:0,timeRef:true,date:"2026-12-09"});
+ASSESS.push({id:"T4-TP",topic:4,kind:"mid",prep:true,what:"topic test",card:"Topic test prep (week of Dec 14)",name:"Topic 4 Test",lessons:["4-1","4-2","4-3","4-4","4-5"],span:"4-1 to 4-5",teacher:"the Topic 4 Test (all of Topic 4)",firstL:T4T_FIRST,testL:T4T_TEST,n:T4T_TEST.length,first:T4T_FIRST.length,min:45,need:2,strNeed:2,retests:0,timeRef:true,date:null});

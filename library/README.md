@@ -23,12 +23,14 @@ Use this to plan cumulative reviews. The site's **Review library** tab shows the
 | Test | Lessons | Layout |
 |---|---|---|
 | Topic 3 Quiz prep (`T3-QZ`) | 3-1, 3-2, 3-4, 3-5, 3-6 | Assessment test (28 questions), then 10-question rounds, then a 25-question practice test. She needs 100% on 2 practice tests in a row. |
+| Topic 4 Quiz 1 prep (`T4-QZ`), quiz Wed 12/9 | 4-1, 4-2, 4-3 | Assessment (29), 10-question rounds, 25-question practice tests until 100% twice |
+| Topic 4 Test prep (`T4-TP`), test week of 12/14 | 4-1 to 4-5 | Assessment (29), 10-question rounds, 28-question practice tests until 100% twice. Becomes the home-screen prep after 12/9 |
 | Topic N Quiz 1 / Quiz 2 / Test (`TN-QA`, `TN-QB`, `TN-CH`) | Half a topic / half a topic / all of it | First test (20 or 25 questions plus re-tests), then strengthen rounds, then timed tests until she gets 100% twice |
 | Cumulative review (`CUM-1-N`) | Topics 1 through N | 30 questions plus up to 6 re-tests on weak spots |
 | Weak-spot round (`WEAK-<time>`) | Her 5 weakest skills | 10 questions |
 | Skill drill (`DRILL-<skill>`) | One skill | 10 questions |
 
-## Question bank: 94 skills, every lesson of the year
+## Question bank: 109 skills, every lesson of the year
 | File | Lessons |
 |---|---|
 | `src/genY1.js` | 1-1 to 1-4, 3-3 |
@@ -38,6 +40,8 @@ Use this to plan cumulative reviews. The site's **Review library** tab shows the
 | `src/genY2.js` | Topics 4, 5, 6 |
 | `src/genY3.js` | Topics 7, 8, 9 |
 | `src/genY4.js` | Topics 10, 11 |
+| `src/genY5.js` | Topic 4 Quiz 1 refinement: 4-1 to 4-3 (checking points, number of solutions, word problems, isolate-then-substitute, special cases, elimination by subtracting/multiplying, choosing a method) |
+| `src/genY6.js` | Topic 4 Test refinement: 4-4, 4-5 (inequality from a shaded graph, solving for y with the flip rule, word problems, system from a graph) |
 
 `node src/verify2.js` builds 1,500 questions for every skill and variant (313,500 in all). It checks for 4 distinct choices, valid steps, no NaN, and that GCF answers are fully factored. `node src/sample.js <prefix>` prints sample questions, so you can read them over.
 

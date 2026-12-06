@@ -3,7 +3,7 @@ const HISTORY=__HISTORY__;
 const SITE="https://mjredo.github.io/avi-math/";
 let SCHOOL=[];
 const LIB_LESSONS=Object.keys(LESSON_SKILLS).filter(l=>LESSON_SKILLS[l].some(k=>G[k])).sort((a,b)=>{const [x1,y1]=a.split("-").map(Number),[x2,y2]=b.split("-").map(Number);return x1-x2||y1-y2});
-const CUR_TOPIC=3; // the topic she is on now (update each new topic)
+const CUR_TOPIC=4; // the topic she is on now (update each new topic)
 // dynamic assessments: single-skill drills and weak-spot rounds
 function dynAssess(id){if(!id)return undefined;let a;
   if(id.startsWith("DRILL-")){const k=id.slice(6);if(!G[k])return undefined;a={id,topic:null,kind:"drill",name:"Practice: "+SK[k],lessons:[LESSON[k]],skills:[k],n:10,min:15}}
