@@ -18,12 +18,14 @@ eng=eng.replace('"mathlab2:','"avlab2:').replace('"mathlab3:','"avlab3:').replac
 s=eng.index('    if(!hasT2){');e=eng.index('    ITEMS={};S=STORE[CUR];render()')
 eng=eng[:s]+eng[e:]
 rep('if(!lsGet("avlab3:t3chx-intro")){lsSet("avlab3:current",PREP_ID);lsSet("avlab3:t3chx-intro",1);lsSet("avlab3:t3mid-intro",1)}','')
-rep('const PREP_ID="T3-CHX";','const PREP_ID=(()=>{const L=ASSESS.filter(a=>a.prep);for(const a of L)if(!(a.date&&todayISO()>a.date))return a.id;return L[L.length-1].id})();')
-rep('const c=lsGet("avlab3:current");if(c&&AM(c))CUR=c}','if(!lsGet("avlab3:intro-"+PREP_ID)){lsSet("avlab3:current",PREP_ID);lsSet("avlab3:intro-"+PREP_ID,1)}const c=lsGet("avlab3:current");if(c&&AM(c))CUR=c}')
+rep('const PREP_ID="T3-CHX";','function pickPrep(){const L=ASSESS.filter(a=>a.prep),open=L.filter(a=>!(a.date&&todayISO()>a.date));for(const a of open)if(!(STORE[a.id]&&STORE[a.id].proficient))return a.id;return(open[open.length-1]||L[L.length-1]).id}\nlet PREP_ID=pickPrep();')
+rep('const c=lsGet("avlab3:current");if(c&&AM(c))CUR=c}','PREP_ID=pickPrep();if(!lsGet("avlab3:intro-"+PREP_ID)){lsSet("avlab3:current",PREP_ID);lsSet("avlab3:intro-"+PREP_ID,1)}const c=lsGet("avlab3:current");if(c&&AM(c))CUR=c}')
 # prep panel without a fixed date
+rep('function renderPrep(){const el=document.getElementById("prep");if(!el)return;const a=AM(PREP_ID)','function renderPrep(){const el=document.getElementById("prep");if(!el)return;PREP_ID=pickPrep();const a=AM(PREP_ID)')
 rep('if((i.ready||todayISO()>a.date)&&CUR!==PREP_ID){el.hidden=true;return}','if(i.ready&&CUR!==PREP_ID){el.hidden=true;return}')
 rep('const dl=new Date(a.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});','const dl=a.date?new Date(a.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}):"this week";')
-rep('Lessons ${a.span} · test ${dl}','Lessons ${a.span} · ${a.what||"quiz"} ${dl}')
+rep('Lessons ${a.span} · test ${dl}','Lessons ${a.span} · ${a.what||"quiz"}${a.dateLabel?" · "+a.dateLabel:""} ${dl}')
+rep('}).join("")}</ol>`}','}).join("")}</ol>${a.nextNote?`<p class="note">${a.nextNote}</p>`:""}`}')
 rep('`Second 100% practice test in a row = ready for the ${a.card.replace(" prep","").toLowerCase()}`','`Second 100% practice test in a row = ready for the ${a.what||"quiz"}`')
 # new renderCourse
 s=eng.index('function renderCourse(){');e=eng.index('// ---------- Test prep panel')
